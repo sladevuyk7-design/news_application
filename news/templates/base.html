@@ -1,0 +1,47 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}News{% endblock %} | Daily Dispatch</title>
+    <link rel="stylesheet" href="{% static 'news/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{% url 'article_list' %}">Daily Dispatch</a>
+    <nav>
+        {% if user.is_authenticated %}
+            <a href="{% url 'article_list' %}">Articles</a>
+            <a href="{% url 'newsletter_list' %}">Newsletters</a>
+            {% if user.is_reader %}
+                <a href="{% url 'feed' %}">My feed</a>
+                <a href="{% url 'subscriptions' %}">Subscriptions</a>
+            {% endif %}
+            {% if perms.news.add_article %}
+                <a href="{% url 'my_articles' %}">My articles</a>
+                <a href="{% url 'article_create' %}">Write article</a>
+            {% endif %}
+            {% if perms.news.add_newsletter %}
+                <a href="{% url 'newsletter_create' %}">New newsletter</a>
+            {% endif %}
+            {% if perms.news.approve_article %}
+                <a href="{% url 'review_queue' %}">Review queue</a>
+            {% endif %}
+            <form method="post" action="{% url 'logout' %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="link">Log out ({{ user.username }}, {{ user.get_role_display }})</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

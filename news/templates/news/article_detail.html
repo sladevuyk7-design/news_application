@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article class="card">
+    <h1>{{ article.title }}</h1>
+    <p class="muted">
+        By {{ article.author.username }} &middot;
+        {% if article.publisher %}{{ article.publisher.name }}{% else %}Independent{% endif %}
+        &middot; {{ article.created_at|date:"j M Y, H:i" }}
+        {% if not article.approved %}<span class="badge">Pending approval</span>{% endif %}
+    </p>
+    <div class="body">{{ article.content|linebreaks }}</div>
+    {% if can_manage %}
+        <p>
+            <a class="button" href="{% url 'article_update' article.pk %}">Edit</a>
+            {% if perms.news.delete_article %}
+                <a class="button danger" href="{% url 'article_delete' article.pk %}">Delete</a>
+            {% endif %}
+        </p>
+    {% endif %}
+    {% if perms.news.approve_article and not article.approved %}
+        <form method="post" action="{% url 'article_approve' article.pk %}">
+            {% csrf_token %}
+            <button type="submit">Approve and publish</button>
+        </form>
+    {% endif %}
+</article>
+<p><a href="{% url 'article_list' %}">&laquo; Back to articles</a></p>
+{% endblock %}

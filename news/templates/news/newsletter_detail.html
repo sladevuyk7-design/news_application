@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ newsletter.title }}{% endblock %}
+{% block content %}
+<h1>{{ newsletter.title }}</h1>
+<p class="muted">By {{ newsletter.author.username }} &middot; {{ newsletter.created_at|date:"j M Y" }}</p>
+<p>{{ newsletter.description }}</p>
+{% if can_manage %}
+    <p>
+        <a class="button" href="{% url 'newsletter_update' newsletter.pk %}">Edit</a>
+        {% if perms.news.delete_newsletter %}
+            <a class="button danger" href="{% url 'newsletter_delete' newsletter.pk %}">Delete</a>
+        {% endif %}
+    </p>
+{% endif %}
+<h2>Articles</h2>
+{% for article in articles %}
+    {% include "news/_article_card.html" %}
+{% empty %}
+    <p>This newsletter has no articles yet.</p>
+{% endfor %}
+{% endblock %}

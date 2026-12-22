@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My articles{% endblock %}
+{% block content %}
+<h1>My articles</h1>
+{% for article in articles %}
+    {% include "news/_article_card.html" %}
+{% empty %}
+    <p>You have not written anything yet. <a href="{% url 'article_create' %}">Write your first article</a>.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit article{% else %}Write article{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if object %}Edit article{% else %}Write an article{% endif %}</h1>
+<form method="post" class="card form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p class="muted">New and edited journalist articles are published after an editor approves them.</p>
+{% endblock %}

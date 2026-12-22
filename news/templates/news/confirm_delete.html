@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ kind }}{% endblock %}
+{% block content %}
+<h1>Delete this {{ kind }}?</h1>
+<p>"{{ object.title }}" will be permanently removed.</p>
+<form method="post" class="card form">
+    {% csrf_token %}
+    <button type="submit" class="danger">Yes, delete</button>
+    <a href="javascript:history.back()">Cancel</a>
+</form>
+{% endblock %}

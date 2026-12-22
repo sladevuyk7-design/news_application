@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My feed{% endblock %}
+{% block content %}
+<h1>My feed</h1>
+<p class="muted">Approved articles from the publishers and journalists you follow.</p>
+{% for article in articles %}
+    {% include "news/_article_card.html" %}
+{% empty %}
+    <p>Nothing here yet. <a href="{% url 'subscriptions' %}">Choose who to follow</a>.</p>
+{% endfor %}
+{% endblock %}

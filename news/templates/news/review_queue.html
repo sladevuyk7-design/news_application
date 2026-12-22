@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+{% block content %}
+<h1>Articles awaiting approval</h1>
+{% for article in articles %}
+    {% include "news/_article_card.html" %}
+    <form method="post" action="{% url 'article_approve' article.pk %}" class="inline">
+        {% csrf_token %}
+        <button type="submit">Approve</button>
+        <a class="button" href="{% url 'article_update' article.pk %}">Edit</a>
+        <a class="button danger" href="{% url 'article_delete' article.pk %}">Delete</a>
+    </form>
+{% empty %}
+    <p>Nothing is waiting for review.</p>
+{% endfor %}
+{% endblock %}

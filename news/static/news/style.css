@@ -1,0 +1,27 @@
+:root { --ink: #1c2733; --muted: #66727f; --accent: #0b5cad; --bg: #f4f6f8; --danger: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+.site-header { background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .75rem 1.5rem; }
+.brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.site-header a { color: #dbe7f3; text-decoration: none; }
+.site-header a:hover { color: #fff; text-decoration: underline; }
+main { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+.card { background: #fff; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.card h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+.badge { background: #ffe9a8; color: #6b4e00; border-radius: 4px; padding: 0 .4rem; font-size: .8rem; }
+.message { padding: .6rem 1rem; border-radius: 6px; background: #e1f0ff; }
+.message.success { background: #dff3e1; }
+.message.error { background: #fde0de; }
+button, .button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .45rem .9rem; cursor: pointer; text-decoration: none; font-size: 1rem; display: inline-block; }
+button.danger, .button.danger { background: var(--danger); }
+button.link { background: none; color: #dbe7f3; padding: 0; text-decoration: underline; }
+form.inline { display: inline; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.form p { display: flex; flex-direction: column; gap: .25rem; }
+input, textarea, select { padding: .5rem; border: 1px solid #c3ccd5; border-radius: 6px; font: inherit; }
+.search { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.search input { flex: 1; }
+ul.errorlist { color: var(--danger); margin: 0; padding-left: 1rem; }
+@media (max-width: 600px) { .site-header { padding: .75rem; } .row { flex-direction: column; align-items: flex-start; gap: .5rem; } }

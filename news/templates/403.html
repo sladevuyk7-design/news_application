@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<h1>Access denied</h1>
+<p>Your role does not allow you to do that.</p>
+<p><a href="{% url 'article_list' %}">Back to articles</a></p>
+{% endblock %}
